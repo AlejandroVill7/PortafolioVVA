@@ -90,6 +90,15 @@
   filter: brightness(0) invert(1);
 }
 
+.award-badge {
+  border: 1px solid #c9a227;
+  background: color-mix(in srgb, #c9a227 14%, var(--bg-surface));
+  color: var(--text-main);
+  padding: .5rem .85rem;
+  border-radius: 999px;
+}
+.award-badge svg { color: #c9a227; flex-shrink: 0; }
+
 .project-slide {
   mask-image: linear-gradient(to right, rgba(0, 0, 0, .86), #000 22%, #000);
   animation: project-image-arrive 360ms ease-out both;

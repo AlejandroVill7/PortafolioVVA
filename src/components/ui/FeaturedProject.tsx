@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { LoadedImage } from './LoadedImage';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Award } from 'lucide-react';
 
 const imageCache = new Map<string, Promise<void>>();
 function preloadImage(src: string) {
@@ -16,9 +16,9 @@ function preloadImage(src: string) {
 
 export type ProjectSlide = { src: string; alt: string; caption: string };
 
-export function FeaturedProject({ title, subtitle, logo, description, tags, slides, href, number, darkLogoWhite }: {
+export function FeaturedProject({ title, subtitle, logo, description, tags, slides, href, number, darkLogoWhite, award }: {
   title: string; subtitle?: string; logo: string; description: string; tags: string[];
-  slides: ProjectSlide[]; href?: string; number: string; darkLogoWhite?: boolean;
+  slides: ProjectSlide[]; href?: string; number: string; darkLogoWhite?: boolean; award?: string;
 }) {
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(false);
@@ -51,6 +51,7 @@ export function FeaturedProject({ title, subtitle, logo, description, tags, slid
   }, [visible, pageVisible, index, slides]);
   const slide = slides[index];
   const content = <>
+    {award && <p className="award-badge inline-flex items-center gap-2 mb-6 text-sm font-semibold"><Award size={18} aria-hidden="true" />{award}</p>}
     <div className="flex items-center gap-4 mb-6"><LoadedImage src={logo} alt={`Logo de ${title}`} className={`w-20 h-20 object-contain shrink-0 ${darkLogoWhite ? 'logo-white-in-dark' : ''}`} /><div><p className="font-tech text-xs tracking-widest text-[var(--accent-primary)]">PROYECTO / {number}</p><h3 className="text-3xl md:text-4xl font-bold mt-1">{title}</h3>{subtitle && <p className="text-sm text-[var(--text-muted)]">{subtitle}</p>}</div></div>
     <p className="text-[var(--text-muted)] leading-relaxed">{description}</p>
     <div className="flex flex-wrap gap-2 mt-6">{tags.map(tag => <span key={tag} className="font-tech text-xs border border-[var(--border-color)] px-2 py-1">{tag}</span>)}</div>

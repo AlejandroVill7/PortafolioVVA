@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Vakt">
+  <path d="M60 8 102 24v30c0 27-18 47-42 58C36 101 18 81 18 54V24Z" fill="none" stroke="#141b23" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M33 58c7-11 16-17 27-17s20 6 27 17c-7 11-16 17-27 17S40 69 33 58Z" fill="none" stroke="#141b23" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="60" cy="58" r="8" fill="#141b23"/>
+</svg>
