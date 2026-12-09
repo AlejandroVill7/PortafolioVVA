@@ -7,7 +7,7 @@ export const TerminalDashboard: React.FC = () => {
   return (
     <div className="w-full glass-panel border border-[var(--accent-primary)] rounded-sm p-1 relative overflow-hidden group">
       {/* Decorative corner markers */}
-      <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-[var(--accent-primary)]"></div>
+      <div aria-hidden="true" className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-[var(--accent-primary)]"></div>
       <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-[var(--accent-primary)]"></div>
       <div className="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-[var(--accent-primary)]"></div>
       <div className="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-[var(--accent-primary)]"></div>
@@ -43,7 +43,7 @@ export const TerminalDashboard: React.FC = () => {
                 <span className="text-[var(--accent-secondary)]">&gt;</span> Ubicación: <span className="text-[var(--accent-primary)]">Oaxaca, México</span>
               </div>
               <div className="flex items-center gap-2 text-xs font-tech text-[var(--text-muted)]">
-                <span className="text-[var(--accent-secondary)]">&gt;</span> Idiomas: <span className="text-white bg-[var(--accent-secondary)] px-1">Español nativo / Inglés B2 (autoevaluado)</span>
+                <span className="text-[var(--accent-secondary)]">&gt;</span> Idiomas: <span className="text-[var(--bg-base)] bg-[var(--accent-secondary)] px-1">Español nativo / Inglés B2 (autoevaluado)</span>
               </div>
             </div>
           </div>
@@ -55,8 +55,8 @@ export const TerminalDashboard: React.FC = () => {
             </div>
             
             <div className="grid grid-cols-2 gap-4">
-              {capabilityGroups.map((skill, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-3 bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--accent-primary)] group">
+              {capabilityGroups.map((skill) => (
+                <div key={skill.label} className="flex items-start gap-3 p-3 bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--accent-primary)] group">
                   <div className="text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] mt-0.5">
                     <Code2 size={18} />
                   </div>

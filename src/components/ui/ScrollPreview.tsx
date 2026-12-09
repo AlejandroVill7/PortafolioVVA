@@ -16,7 +16,7 @@ export function ScrollPreview({ src, title, detail }: { src: string; title: stri
     <div className={`browser-preview portal-scroll-preview ${playing ? 'preview-playing' : ''}`}>
       <div className="browser-toolbar" aria-hidden="true"><span/><span/><span/><div>Zenda · portal público</div></div>
       <div className="browser-viewport relative overflow-hidden">
-        {!ready && <span className="image-skeleton absolute inset-0" aria-label="Cargando recorrido"/>}
+        {!ready && <span className="image-skeleton absolute inset-0" aria-hidden="true"/>}
         <img src={src} alt={title} loading="lazy" decoding="async" onLoad={event => { const image = event.currentTarget; image.decode().then(() => setReady(true)).catch(() => {}); }} className={`browser-scroll-image portal-scroll-image ${ready ? 'portal-image-ready' : ''}`} />
       </div>
     </div>

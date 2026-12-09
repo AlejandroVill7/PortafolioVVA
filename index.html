@@ -2,12 +2,31 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alejandro Villegas — Portafolio</title>
+    <meta name="description" content="Portafolio de Alejandro Villegas Velázquez, desarrollador de software: aplicaciones web y móviles con TypeScript, React, React Native y Laravel. Proyectos como Volvo Vakt (2.º lugar nacional, InnovaTec 2026), Zenda, BachesITO y Comalli." />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0d0d" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content="Alejandro Villegas — Portafolio" />
+    <meta property="og:description" content="Desarrollo web y móvil con TypeScript, React, React Native y Laravel. Volvo Vakt: 2.º lugar nacional en InnovaTec 2026." />
+    <meta property="og:image" content="/volvo-vakt/flota.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="image" href="/fotoperfil.webp" />
-    <title>Alejandro Villegas — Portfolio</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" />
+    <script>
+      // Aplica el tema antes del primer pintado para evitar el destello claro en modo oscuro.
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
